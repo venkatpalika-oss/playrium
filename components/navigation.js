@@ -41,7 +41,7 @@
   }
 
   function buildShareLinks(exp) {
-    var pageUrl = encodeURIComponent(location.origin + '/' + exp.href);
+    var pageUrl = encodeURIComponent('https://www.playrium.fun/' + exp.href.replace(/\.html$/, ''));
     var text = encodeURIComponent(exp.title + ' \u2014 ' + exp.tagline);
     return [
       { label: 'Share on X', href: 'https://twitter.com/intent/tweet?text=' + text + '&url=' + pageUrl },
@@ -69,18 +69,18 @@
 
     var html = '<h2>Continue Exploring</h2>';
   html += '<div class="pr-prevnext">';
-  html += '<a href="' + prev.href + '"><small>\u2190 Previous</small>' + prev.icon + ' ' + prev.title + '</a>';
+  html += '<a href="' + window.PLAYRIUM_url(prev.href) + '"><small>\u2190 Previous</small>' + prev.icon + ' ' + prev.title + '</a>';
   html += '<button type="button" class="pr-random-center" id="pr-random-btn" aria-label="Random Experience"><span aria-hidden="true">\uD83C\uDFB2</span><span>Random</span></button>';
-  html += '<a href="' + next.href + '"><small>Next \u2192</small>' + next.icon + ' ' + next.title + '</a>';
+  html += '<a href="' + window.PLAYRIUM_url(next.href) + '"><small>Next \u2192</small>' + next.icon + ' ' + next.title + '</a>';
   html += '</div>';
 
   html += '<div class="pr-pills">';
   var hub = window.PLAYRIUM_getHub(exp.country);
   if (hub) {
-    html += '<a class="pr-pill" href="' + hub.href + '">' + hub.flag + ' More ' + hub.title + '</a>';
+    html += '<a class="pr-pill" href="' + window.PLAYRIUM_url(hub.href) + '">' + hub.flag + ' More ' + hub.title + '</a>';
   }
   (exp.tags || []).forEach(function (t) {
-    html += '<a class="pr-pill" href="index.html#categories">#' + t + '</a>';
+    html += '<a class="pr-pill" href="/experiences">#' + t + '</a>';
   });
   html += '</div>';
 
@@ -97,7 +97,7 @@
     randomBtn.addEventListener('click', function () {
       var others = list.filter(function (e) { return e.slug !== exp.slug; });
       var pick = others[Math.floor(Math.random() * others.length)];
-      if (pick) location.href = pick.href;
+      if (pick) location.href = window.PLAYRIUM_url(pick.href);
     });
   }
 
@@ -107,8 +107,8 @@
   }
   document.addEventListener('keydown', function (ev) {
     if (isTypingTarget(ev.target) || !mount.contains(ev.target)) return;
-    if (ev.key === 'ArrowLeft') { location.href = prev.href; }
-    else if (ev.key === 'ArrowRight') { location.href = next.href; }
+    if (ev.key === 'ArrowLeft') { location.href = window.PLAYRIUM_url(prev.href); }
+    else if (ev.key === 'ArrowRight') { location.href = window.PLAYRIUM_url(next.href); }
   });
 }
 

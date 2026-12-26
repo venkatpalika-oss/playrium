@@ -16,6 +16,19 @@ for (const url of urls) {
   assert(/name="description" content="[^"]+"/.test(html), file + ': description');
 }
 assert.equal(urls.length, 45);
+// Internal links must use the canonical extensionless URLs, and every page must be reachable from static HTML.
+const linked = new Set();
+for (const f of fs.readdirSync('.').filter(f => f.endsWith('.html'))) {
+  const markup = fs.readFileSync(f, 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '');
+  for (const [, href] of markup.matchAll(/<a\b[^>]*?href="([^"]*)"/g)) {
+    assert(!/\.html(?:#|$)/.test(href), f + ': non-canonical link ' + href);
+    if (href.startsWith('/')) linked.add('https://www.playrium.fun' + href.split('#')[0]);
+  }
+  for (const [, json] of fs.readFileSync(f, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
+}
+for (const u of linked) assert(urls.includes(u), 'link not in sitemap: ' + u);
+for (const u of urls) if (!/\/(about|privacy)$/.test(u)) assert(linked.has(u), 'orphan page: ' + u);
+assert(fs.existsSync('og-image.png') && fs.existsSync('favicon-192.png'));
 assert(fs.readFileSync('404.html', 'utf8').includes('content="noindex"'));
 assert(fs.readFileSync('robots.txt', 'utf8').includes('Sitemap: https://www.playrium.fun/sitemap.xml'));
 console.log('SEO checks passed: 45 canonical pages, metadata, sitemap, robots and 404.');

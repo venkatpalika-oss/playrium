@@ -55,7 +55,7 @@
     mount.classList.add('pr-related');
     var html = '<h2>Related Experiences</h2><div class="pr-related-grid">';
     picks.forEach(function (p) {
-      html += '<a class="pr-related-card" href="' + p.href + '">'
+      html += '<a class="pr-related-card" href="' + window.PLAYRIUM_url(p.href) + '">'
         + '<span class="pr-related-icon">' + p.icon + '</span>'
         + '<span class="pr-related-title">' + p.title + '</span>'
         + '<span class="pr-related-tagline">' + p.tagline + '</span>'

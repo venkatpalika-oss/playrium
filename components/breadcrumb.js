@@ -48,7 +48,7 @@
     var html = '<ol>';
     crumbs.forEach(function (c) {
       if (c.href) {
-        html += '<li><a href="' + c.href + '">' + c.title + '</a></li>';
+        html += '<li><a href="' + window.PLAYRIUM_url(c.href) + '">' + c.title + '</a></li>';
       } else {
         html += '<li><span aria-current="page">' + c.title + '</span></li>';
       }

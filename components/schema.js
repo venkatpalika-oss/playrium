@@ -21,7 +21,7 @@
     if (!exp) return;
 
     var url = canonicalURL(exp.href);
-    var image = getMetaTag('og:image', true) || (location.origin + '/favicon.png');
+    var image = getMetaTag('og:image', true) || 'https://www.playrium.fun/og-image.png';
     var description = getMetaTag('description', false) || exp.tagline;
 
     var breadcrumbItems = [
