@@ -52,16 +52,17 @@ var lastFocusedEl = null;
     return /\/index\.html$/.test(p) || /\/$/.test(p) || p === '';
   }
 
-  function homeHref() { return (window.PLAYRIUM_HOME && window.PLAYRIUM_HOME.href) || 'index.html'; }
+  function link(href) { return window.PLAYRIUM_url ? window.PLAYRIUM_url(href) : href; }
+  function homeHref() { return link('index.html'); }
   function countriesHref() { return isIndexPage() ? '#globeStage' : homeHref() + '#globeStage'; }
   function originalsHref() {
     var full = (window.PLAYRIUM_ORIGINALS_HUB && window.PLAYRIUM_ORIGINALS_HUB.href) || 'index.html#originals-panel';
     var hashIdx = full.indexOf('#');
     var frag = hashIdx > -1 ? full.slice(hashIdx) : '';
-    return isIndexPage() ? frag : full;
+    return isIndexPage() ? frag : link(full);
   }
   function relaxHref() { return isIndexPage() ? '#relax-panel' : homeHref() + '#relax-panel'; }
-function exploreHref() { return 'experiences.html'; }
+function exploreHref() { return link('experiences.html'); }
 
   function experiences() { return window.PLAYRIUM_EXPERIENCES || []; }
 
@@ -95,7 +96,7 @@ function exploreHref() { return 'experiences.html'; }
     matches.forEach(function (e) {
       var a = document.createElement('a');
       a.className = 'pr-search-result-item';
-      a.href = e.href;
+      a.href = link(e.href);
       a.addEventListener('click', function () { bumpPlayCount(e.href); });
       var countryLabel = e.country || 'Playrium Originals';
       a.innerHTML = '<span class="pr-search-result-icon">' + e.icon + '</span><span><span class="pr-search-result-title">' + e.title + '</span><br><span class="pr-search-result-meta">' + countryLabel + '</span></span>';
@@ -141,7 +142,7 @@ function goToRandom() {
   if (!list.length) return;
   var pick = list[Math.floor(Math.random() * list.length)];
   bumpPlayCount(pick.href);
-  window.location.href = pick.href;
+  window.location.href = link(pick.href);
 }
 
 function wireEvents() {

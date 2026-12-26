@@ -337,6 +337,13 @@
   window.PLAYRIUM_HOME = HOME;
   window.PLAYRIUM_ORIGINALS_HUB = ORIGINALS_HUB;
 
+ // Public URL for a catalogue href. `href` itself stays the file name because it is also the
+ // localStorage key for play history. Local previews keep .html (no extensionless routing there).
+ window.PLAYRIUM_url = function (href) {
+   if (typeof location === 'undefined' || !/(^|\.)playrium\.fun$|\.pages\.dev$/.test(location.hostname)) return href;
+   return '/' + href.replace(/^index\.html/, '').replace(/\.html(?=#|$)/, '');
+ };
+
  window.PLAYRIUM_getExperience = function (slug) {
    for (var i = 0; i < EXPERIENCES.length; i++) {
      if (EXPERIENCES[i].slug === slug) return EXPERIENCES[i];

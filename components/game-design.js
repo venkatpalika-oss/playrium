@@ -45,7 +45,7 @@
   const tools = el('div','pr-game-tools');
   const enter = el('button','pr-enter','Play area ↓'); enter.type='button';
   const help = el('button','','How to play'); help.type='button';
-  const browse = el('a','','All games'); browse.href='experiences.html';
+  const browse = el('a','','All games'); browse.href=window.PLAYRIUM_url?window.PLAYRIUM_url('experiences.html'):'experiences.html';
   tools.append(enter,help,browse); intro.append(heading,tools); stage.before(intro);
   stage.setAttribute('role','region'); stage.setAttribute('aria-label',title+' play area');
   stage.tabIndex=-1;

@@ -32,7 +32,8 @@
     return /\/index\.html$/.test(p) || /\/$/.test(p) || p === '';
   }
 
-  function homeHref() { return (window.PLAYRIUM_HOME && window.PLAYRIUM_HOME.href) || 'index.html'; }
+  function link(href) { return window.PLAYRIUM_url ? window.PLAYRIUM_url(href) : href; }
+  function homeHref() { return link('index.html'); }
   function anchor(hash) { return isIndexPage() ? hash : homeHref() + hash; }
 
   function render() {
@@ -41,12 +42,12 @@
     mount.className = 'pr-footer';
     mount.innerHTML =
       '<div class="pr-footer-links">' +
-      '<a href="about.html">About</a>' +
-    '<a href="experiences.html">Explore</a>' +
+      '<a href="' + link('about.html') + '">About</a>' +
+    '<a href="' + link('experiences.html') + '">Explore</a>' +
       '<a href="' + anchor('#globeStage') + '">Countries</a>' +
       '<a href="' + anchor('#originals-panel') + '">Playrium Originals</a>' +
       '<a href="mailto:hello@playrium.fun?subject=Suggest%20an%20Experience">Suggest Experience</a>' +
-      '<a href="privacy.html">Privacy</a>' +
+      '<a href="' + link('privacy.html') + '">Privacy</a>' +
       '<a href="mailto:hello@playrium.fun">Contact</a>' +
       '</div>' +
       '<p>Playrium</p>';
